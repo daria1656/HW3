@@ -12,7 +12,9 @@ public class A {
 	}
 
 	public void printA() {
+		//running B prints the number that it got between A1 and A2.
 		System.out.println("A1");
+		System.out.println(this.b.getIPlus() - 1);
 		System.out.println("A2");
 	}
 }

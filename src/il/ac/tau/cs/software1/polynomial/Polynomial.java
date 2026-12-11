@@ -1,6 +1,4 @@
 package il.ac.tau.cs.software1.polynomial;
-import java.util.Arrays;
-import Math;
 
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
@@ -64,10 +62,11 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		if (n < 0){
-			throw new exception("n must be non-negative");
-		}
-		if (n>= this.coefficients.length){
+		if (n >= this.coefficients.length) {
+			if (c == 0) {
+				return;
+			}
+		
 			double[] newCoefficients = new double[n+1];
 			for (int i=0; i<this.coefficients.length;i++){
 				newCoefficients[i] = this.coefficients[i];
@@ -75,7 +74,19 @@ public class Polynomial {
 			this.coefficients = newCoefficients;
 		}
 		this.coefficients[n] = c;
-	}
+
+		int lastNotZero = this.coefficients.length - 1;
+		while (lastNotZero > 0 && this.coefficients[lastNotZero] == 0) {
+        lastNotZero--;
+		}
+		if (lastNotZero < this.coefficients.length - 1) {
+			double[] newCoefficients = new double[lastNotZero + 1];
+			for (int i = 0; i <= lastNotZero; i++) {
+				newCoefficients[i] = this.coefficients[i];
+			}
+			this.coefficients = newCoefficients;
+		}
+    }
 
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
