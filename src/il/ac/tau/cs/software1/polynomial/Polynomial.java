@@ -26,7 +26,7 @@ public class Polynomial {
 		while (lastNotZero > 0 && coefficients[lastNotZero] == 0) {
 			lastNotZero--;
 		}
-		this.coefficients = new double[lastNotZero +1];
+		this.coefficients = new double[lastNotZero + 1];
 		for (int i=0; i<=lastNotZero;i++){
 			this.coefficients[i] = coefficients[i];
 		}
@@ -62,7 +62,17 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n < 0){
+			throw new exception("n must be non-negative");
+		}
+		if (n>= this.coefficients.length){
+			double[] newCoefficients = new double[n+1];
+			for (int i=0; i<this.coefficients.length;i++){
+				newCoefficients[i] = this.coefficients[i];
+			}
+			this.coefficients = newCoefficients;
+		}
+		this.coefficients[n] = c;
 	}
 
 	/*
