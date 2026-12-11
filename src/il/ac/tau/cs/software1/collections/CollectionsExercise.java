@@ -48,7 +48,7 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
+		// which takes a list of non-negative integers and a prime number p, and returns a new list with the same numbers, in a rather unusual order
 		List<Integer> sorted = new ArrayList<>(lst);
 		Comparator<Integer> comparator = new Comparator<Integer>() {
         @Override
