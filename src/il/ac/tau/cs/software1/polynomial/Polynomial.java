@@ -1,4 +1,6 @@
 package il.ac.tau.cs.software1.polynomial;
+import java.util.Arrays;
+import Math;
 
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
@@ -87,7 +89,6 @@ public class Polynomial {
 		for (int i=0; i<newCoefficients.length; i++){
 			newCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
 		}
-		this.coefficients = newCoefficients;
 		return new Polynomial(newCoefficients);
 	}
 
@@ -102,7 +103,6 @@ public class Polynomial {
 		for (int i=0; i<newCoefficients.length; i++){
 			newCoefficients[i] = this.coefficients[i] * a;
 		}
-		this.coefficients = newCoefficients;
 		return new Polynomial(newCoefficients);
 	}
 
@@ -126,8 +126,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		// returns the first derivative of this polynomial, asa new polynomial
+		if (this.coefficients.length == 1){
+			return new Polynomial();
+		}
+		double[] newCoefficients = new double[this.coefficients.length - 1];
+		for (int i = 1; i<this.coefficients.length; i++){
+			newCoefficients[i-1] = this.coefficients[i] * i;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
@@ -136,7 +143,12 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+		// which checks whether x is an extremum point (a local minimum or a local maximum) of the polynomial
+		Polynomial firstDerivative = this.getFirstDerivation();
+		Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+		if (firstDerivative.computePolynomial(x) == 0 && secondDerivative.computePolynomial(x) != 0){
+			return true;
+		}
 		return false;
 	}
 }
